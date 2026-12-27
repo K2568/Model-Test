@@ -1,0 +1,27 @@
+# Made in Blockbench 4.1.1
+
+newmtl m_0
+map_Kd #0
+
+newmtl m_1
+map_Kd #1
+
+newmtl m_2
+map_Kd #2
+
+newmtl m_3
+map_Kd create:block/portal_track
+
+newmtl m_4
+map_Kd create:block/portal_track_mip
+
+newmtl m_5
+map_Kd create_extra_tracks:block/track/spruce/standard_track_spruce
+
+newmtl m_6
+map_Kd railways:block/track/spruce/standard_track_mip_spruce
+
+newmtl m_7
+map_Kd create_extra_tracks:block/track/mangrove/Concrete-tie-mangrove
+
+newmtl none

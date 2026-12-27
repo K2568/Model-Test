@@ -1,0 +1,15 @@
+{
+  "values": [
+    "model_test:check_rail_long_ne_track",
+    "model_test:check_rail_long_sw_track",
+    "model_test:check_rail_short_nw_track",
+    "model_test:check_rail_short_se_track",
+    "model_test:check_rail_track",
+    "model_test:flat_tie_track",
+    "model_test:indent_tie_track",
+    "model_test:joint_track",
+    "model_test:no_tie_track",
+    "model_test:invisible_track",
+    "create:track"
+  ]
+}

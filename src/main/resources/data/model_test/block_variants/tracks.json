@@ -1,0 +1,36 @@
+{
+  "types": [
+    {
+      "name": "group.model_test.standard",
+      "icon": "model_test:indent_tie_track",
+      "block": "model_test:indent_tie_track",
+      "colors": {
+        "indent_tie": "model_test:indent_tie_track",
+        "flat_tie": "model_test:flat_tie_track",
+        "no_tie": "model_test:no_tie_track",
+        "invisible": "model_test:invisible_track"
+      }
+    },
+    {
+      "name": "group.model_test.check_rail",
+      "icon": "model_test:check_rail_track",
+      "block": "model_test:check_rail_track",
+      "colors": {
+        "long_sw": "model_test:check_rail_long_sw_track",
+        "long_ne": "model_test:check_rail_long_ne_track",
+        "short_se": "model_test:check_rail_short_se_track",
+        "short_nw": "model_test:check_rail_short_nw_track"
+      }
+    },
+    {
+      "name": "group.model_test.other",
+      "icon": "model_test:joint_track",
+      "block": "model_test:joint_track"
+    },
+    {
+      "name": "group.model_test.create",
+      "icon": "create:track",
+      "block": "create:track"
+    }
+  ]
+}

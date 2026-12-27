@@ -1,0 +1,6 @@
+{
+	"parent": "create:block/track/bogey/textures",
+	"loader": "neoforge:obj",
+	"flip_v": true,
+	"model": "railways:models/block/bogey/medium/shared/wheels_s.obj"
+}

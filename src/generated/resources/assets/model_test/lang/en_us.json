@@ -1,0 +1,23 @@
+{
+  "block.model_test.check_rail_long_ne_track": "Check Rail Long Ne Track",
+  "block.model_test.check_rail_long_sw_track": "Check Rail Long Sw Track",
+  "block.model_test.check_rail_short_nw_track": "Check Rail Short Nw Track",
+  "block.model_test.check_rail_short_se_track": "Check Rail Short Se Track",
+  "block.model_test.check_rail_track": "Check Rail Track",
+  "block.model_test.flat_tie_track": "Flat Tie Track",
+  "block.model_test.indent_tie_track": "Indent Tie Track",
+  "block.model_test.invisible_track": "Invisible Track",
+  "block.model_test.joint_track": "Joint Track",
+  "block.model_test.no_tie_track": "No Tie Track",
+  "group.model_test.check_rail": "Check Rail",
+  "group.model_test.create": "Create",
+  "group.model_test.other": "Other",
+  "group.model_test.standard": "Standard",
+  "gui.model_test.variant_picker": "Swap Block Variant",
+  "gui.model_test.variant_picker.hint": "Release %s to select",
+  "gui.model_test.variant_picker.right_click": "RIGHT CLICK",
+  "gui.model_test.variant_picker.trimmed": "%s with %s",
+  "itemGroup.model_test.model_test": "Model Test",
+  "key.categories.model_test": "Model Test",
+  "key.model_test.variant_picker": "Swap Block Variant"
+}

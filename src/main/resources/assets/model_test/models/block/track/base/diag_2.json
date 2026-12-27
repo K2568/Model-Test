@@ -1,0 +1,6 @@
+{
+  "parent": "model_test:block/track/base/obj_track",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "model_test:models/block/track/base/diag_2.obj"
+}

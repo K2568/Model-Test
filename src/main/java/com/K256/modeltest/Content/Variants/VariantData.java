@@ -1,0 +1,154 @@
+// SPDX-FileCopyrightText: 2026 Lycoris
+// SPDX-FileCopyrightText: 2026 K256
+// SPDX-License-Identifier: MIT
+// Adapted from Loconautics https://github.com/Creators-of-Locomotion/Create-Loconautics
+
+package com.K256.modeltest.Content.Variants;
+
+import net.createmod.catnip.animation.LerpedFloat;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+
+import java.util.List;
+
+@OnlyIn(Dist.CLIENT)
+public class VariantData {
+
+    public final ItemStack targetStack;
+    public final InteractionHand hand;
+    public final int familyIndex;
+    public final List<VariantRegistry.VariantType> availableTypes;
+
+    public Block[] colorVariants = new Block[VariantRegistry.COLOR_COUNT];
+
+    public int hoveredTypeIndex;
+    public int hoveredColorIndex;
+    public int hoveredMaterialIndex = -1;
+    public int confirmedTypeIndex;
+    public int confirmedColorIndex;
+    public int confirmedMaterialIndex = -1;
+
+    public boolean open = true;
+    public int openTicks = 0;
+
+    public final LerpedFloat panelAlpha = LerpedFloat.linear().startWithValue(0);
+    public final LerpedFloat panelScale = LerpedFloat.linear().startWithValue(0.85);
+
+    public final LerpedFloat[] appearScale;
+    public final LerpedFloat[] hoverScale;
+
+    public final LerpedFloat highlightTypeX = LerpedFloat.linear();
+    public final LerpedFloat highlightColorX = LerpedFloat.linear();
+    public final LerpedFloat highlightColorY = LerpedFloat.linear();
+
+    public final LerpedFloat colorGridAlpha = LerpedFloat.linear().startWithValue(1);
+
+    public final LerpedFloat nameAlpha = LerpedFloat.linear().startWithValue(0);
+
+    public final LerpedFloat tooltipAlpha = LerpedFloat.linear().startWithValue(0);
+    public final LerpedFloat tooltipOffset = LerpedFloat.linear().startWithValue(4);
+
+    public VariantData(ItemStack targetStack, InteractionHand hand,
+                                  VariantRegistry.Location loc) {
+        this.targetStack = targetStack;
+        this.hand = hand;
+        this.familyIndex = loc.family();
+        this.availableTypes = VariantRegistry.family(loc.family());
+        this.confirmedTypeIndex = loc.type();
+        this.confirmedColorIndex = loc.color();
+        this.confirmedMaterialIndex = loc.material();
+        this.hoveredTypeIndex = loc.type();
+        this.hoveredColorIndex = loc.color();
+        this.hoveredMaterialIndex = loc.material();
+
+        int slots = availableTypes.size() + VariantRegistry.COLOR_COUNT + VariantRegistry.MAX_WRAPPINGS;
+        appearScale = new LerpedFloat[slots];
+        hoverScale = new LerpedFloat[slots];
+        for (int i = 0; i < slots; i++) {
+            appearScale[i] = LerpedFloat.linear().startWithValue(0.6);
+            hoverScale[i] = LerpedFloat.linear().startWithValue(1.0);
+        }
+        rebuildColorVariants();
+    }
+
+    public int typeCount() {
+        return availableTypes.size();
+    }
+
+    public int materialCount() {
+        return availableTypes.get(confirmedTypeIndex).materialCount();
+    }
+
+    public boolean hasWrappings() {
+        return availableTypes.get(confirmedTypeIndex).hasWrappings();
+    }
+
+    public Block wrappedVariant(int m) {
+        return availableTypes.get(confirmedTypeIndex).wrappedAt(confirmedColorIndex, m);
+    }
+
+    public int colorSlotIndex(int c) {
+        return typeCount() + c;
+    }
+
+    public int wrappingSlotIndex(int m) {
+        return typeCount() + VariantRegistry.COLOR_COUNT + m;
+    }
+
+    public void rebuildColorVariants() {
+        VariantRegistry.VariantType type = availableTypes.get(confirmedTypeIndex);
+        for (int c = 0; c < VariantRegistry.COLOR_COUNT; c++) {
+            colorVariants[c] = type.at(c);
+        }
+    }
+
+    public void clampMaterial() {
+        if (confirmedMaterialIndex >= 0 && wrappedVariant(confirmedMaterialIndex) == null) {
+            confirmedMaterialIndex = -1;
+        }
+        hoveredMaterialIndex = confirmedMaterialIndex;
+    }
+
+    public ItemStack wrappedStack(int m) {
+        Block block = wrappedVariant(m);
+        return block == null ? ItemStack.EMPTY : availableTypes.get(confirmedTypeIndex).stack(block, m);
+    }
+
+    private ItemStack resolve(int typeIndex, int colorIndex, int materialIndex) {
+        VariantRegistry.VariantType type = availableTypes.get(typeIndex);
+        if (materialIndex >= 0) {
+            Block w = type.wrappedAt(colorIndex, materialIndex);
+            if (w != null) return type.stack(w, materialIndex);
+        }
+        Block block = type.at(colorIndex);
+        return block == null ? ItemStack.EMPTY : new ItemStack(block);
+    }
+
+    public ItemStack typeStack(int typeIndex) {
+        VariantRegistry.VariantType type = availableTypes.get(typeIndex);
+        if (type.icon() != null) return new ItemStack(type.icon());
+        Block block = type.at(confirmedColorIndex);
+        if (block == null) block = type.at(VariantRegistry.COLORLESS_INDEX);
+        return block == null ? ItemStack.EMPTY : type.stack(block, confirmedTrim());
+    }
+
+    public ItemStack colorStack(int colorIndex) {
+        Block block = colorVariants[colorIndex];
+        return block == null ? ItemStack.EMPTY : availableTypes.get(confirmedTypeIndex).stack(block, confirmedTrim());
+    }
+
+    public ItemStack hoveredStack() {
+        return resolve(hoveredTypeIndex, hoveredColorIndex, hoveredMaterialIndex);
+    }
+
+    public ItemStack confirmedStack() {
+        return resolve(confirmedTypeIndex, confirmedColorIndex, confirmedMaterialIndex);
+    }
+
+    public int confirmedTrim() {
+        return Math.max(0, confirmedMaterialIndex);
+    }
+}

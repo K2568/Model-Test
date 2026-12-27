@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "ambientocclusion": false,
+  "shade": true,
+  "model": "model_test:models/block/track/base/ascending_wood.obj",
+  "textures": {
+    "0": "create:block/standard_track_spruce",
+    "1": "create:block/standard_track_mip_spruce",
+    "particle": "create:block/palettes/stone_types/polished/andesite_cut_polished"
+  }
+}

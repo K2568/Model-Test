@@ -1,0 +1,14 @@
+# Blender 5.2.2 LTS MTL File: 'Minecraft models.blend'
+# www.blender.org
+
+newmtl 00_Shaft
+map_Kd create:block/axis
+
+newmtl 00_Shaft_end
+map_Kd create:block/axis_top
+
+newmtl pixels_wheel
+map_Kd create_bb:block/bogie/pixel_noise_b
+
+newmtl wheels_xl_single
+map_Kd create_bb:block/bogie/32x32_single

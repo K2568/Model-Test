@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "model_test:check_rail_long_ne_track"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "model_test:blocks/check_rail_long_ne_track"
+}

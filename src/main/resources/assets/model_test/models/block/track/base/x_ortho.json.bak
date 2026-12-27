@@ -1,0 +1,6 @@
+{
+  "parent": "create_extra_tracks:block/track/base/obj_track",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "create_extra_tracks:models/block/track/base/x_ortho.obj"
+}

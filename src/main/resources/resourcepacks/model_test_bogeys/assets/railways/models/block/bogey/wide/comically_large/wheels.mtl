@@ -1,0 +1,5 @@
+# Blender 4.5.2 LTS MTL File: 'Minecraft models.blend'
+# www.blender.org
+
+newmtl wheel_Large_single_32x32
+map_Kd create_bb:block/bogie/32x32_single

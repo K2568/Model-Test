@@ -1,0 +1,11 @@
+# Blender 5.3.0 MTL File: 'Minecraft models.blend'
+# www.blender.org
+
+newmtl 00_Shaft
+map_Kd #axis
+
+newmtl 00_Shaft_end
+map_Kd #axis_top
+
+newmtl wheels_xl_single
+map_Kd create:block/bogey/32x32_single

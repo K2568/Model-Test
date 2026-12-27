@@ -1,0 +1,195 @@
+// SPDX-FileCopyrightText: 2026 Lycoris
+// SPDX-FileCopyrightText: 2026 K256
+// SPDX-License-Identifier: MIT
+// Adapted from Loconautics https://github.com/Creators-of-Locomotion/Create-Loconautics
+
+package com.K256.modeltest.Content.Variants;
+
+import com.K256.modeltest.ModelTest;
+import com.K256.modeltest.Content.Variants.Data.VariantFamily;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.neoforged.fml.ModList;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class VariantRegistry {
+
+    public static final List<String> VARIANTS = List.of("flat_tie", "no_tie", "invisible", "long_sw", "long_ne", "short_se", "short_nw");
+    public static final int COLOR_COUNT = 1 + VARIANTS.size();
+    public static final int COLORLESS_INDEX = 0;
+    public static final int MAX_TYPES = 16;
+    public static final int MAX_WRAPPINGS = 9;
+
+    public record VariantType(String translationKey, Block[] colorVariants, Block[][] wrapped, int materialCount,
+                              String state, List<String> materialNames, Item icon) {
+
+        public Block at(int colorIndex) {
+            if (colorIndex < 0 || colorIndex >= colorVariants.length) return null;
+            return colorVariants[colorIndex];
+        }
+
+        public boolean hasWrappings() {
+            return materialCount > 0 && wrapped != null;
+        }
+
+        public boolean hasState() {
+            return !state.isEmpty();
+        }
+
+        public ItemStack stack(Block block, int material) {
+            ItemStack stack = new ItemStack(block);
+            if (hasState() && material > 0 && material < materialNames.size()) {
+                Property<?> property = block.getStateDefinition().getProperty(state);
+                if (property != null) {
+                    withState(stack, property, materialNames.get(material));
+                }
+            }
+            return stack;
+        }
+
+        private static <T extends Comparable<T>> void withState(ItemStack stack, Property<T> property, String value) {
+            property.getValue(value).ifPresent(v -> stack.set(DataComponents.BLOCK_STATE,
+                    stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).with(property, v)));
+        }
+
+        public Block wrappedAt(int colorIndex, int materialIndex) {
+            if (!hasWrappings()) return null;
+            if (colorIndex < 0 || colorIndex >= wrapped.length) return null;
+            Block[] row = wrapped[colorIndex];
+            if (row == null || materialIndex < 0 || materialIndex >= row.length) return null;
+            return row[materialIndex];
+        }
+    }
+
+    public record Location(int family, int type, int color, int material) {
+    }
+
+    private static final List<List<VariantType>> FAMILIES = new ArrayList<>();
+    private static final Map<Block, Location> INDEX = new HashMap<>();
+
+    private VariantRegistry() {
+    }
+
+    public static synchronized void rebuild(List<VariantFamily> datapack) {
+        FAMILIES.clear();
+        INDEX.clear();
+        for (VariantFamily fam : datapack) {
+            registerLoaded(fam);
+        }
+    }
+
+    private static void registerLoaded(VariantFamily fam) {
+        List<VariantType> types = new ArrayList<>();
+        for (VariantFamily.Type lt : fam.types()) {
+            Block[] colors = new Block[COLOR_COUNT];
+            boolean anyColor = false;
+            for (var e : lt.colors().entrySet()) {
+                Block b = BuiltInRegistries.BLOCK.getOptional(e.getValue()).orElse(null);
+                if (b == null) {
+                    if (!ModList.get().isLoaded(e.getValue().getNamespace())) continue;
+                    ModelTest.LOGGER.warn("[VariantPicker] block {} is not registered, skipped", e.getValue());
+                    continue;
+                }
+                if (e.getKey() >= 0 && e.getKey() < COLOR_COUNT) {
+                    colors[e.getKey()] = b;
+                    anyColor = true;
+                }
+            }
+            if (!anyColor) continue;
+            int matCount = lt.materials().size();
+            Block[][] wrapped = matCount > 0 ? new Block[COLOR_COUNT][matCount] : null;
+            if (wrapped != null && !lt.state().isEmpty()) {
+                for (int c = 0; c < COLOR_COUNT; c++) {
+                    if (colors[c] != null) Arrays.fill(wrapped[c], colors[c]);
+                }
+            } else if (wrapped != null) {
+                for (var ce : lt.wrapped().entrySet()) {
+                    if (ce.getKey() < 0 || ce.getKey() >= COLOR_COUNT) continue;
+                    for (var me : ce.getValue().entrySet()) {
+                        Block b = BuiltInRegistries.BLOCK.getOptional(me.getValue()).orElse(null);
+                        if (b != null && me.getKey() >= 0 && me.getKey() < matCount) {
+                            wrapped[ce.getKey()][me.getKey()] = b;
+                        }
+                    }
+                }
+            }
+            ResourceLocation iconId = lt.icon().isEmpty() ? null : ResourceLocation.tryParse(lt.icon());
+            Item icon = iconId == null ? null : BuiltInRegistries.ITEM.getOptional(iconId).orElse(null);
+            if (icon == null && !lt.icon().isEmpty()) {
+                ModelTest.LOGGER.warn("[VariantPicker] icon {} is not registered", lt.icon());
+            }
+            types.add(new VariantType(lt.name(), colors, wrapped, matCount, lt.state(), lt.materials(), icon));
+        }
+        for (int i = 0; i < types.size(); i += MAX_TYPES) {
+            registerFamily(types.subList(i, Math.min(i + MAX_TYPES, types.size())));
+        }
+    }
+
+    private static void registerFamily(List<VariantType> types) {
+        if (types.isEmpty()) return;
+        int familyIdx = FAMILIES.size();
+        FAMILIES.add(List.copyOf(types));
+        for (int t = 0; t < types.size(); t++) {
+            VariantType type = types.get(t);
+            Block[] colors = type.colorVariants();
+            for (int c = 0; c < colors.length; c++) {
+                if (colors[c] != null) {
+                    INDEX.putIfAbsent(colors[c], new Location(familyIdx, t, c, -1));
+                }
+                for (int m = 0; m < type.materialCount(); m++) {
+                    Block w = type.wrappedAt(c, m);
+                    if (w != null) {
+                        INDEX.putIfAbsent(w, new Location(familyIdx, t, c, m));
+                    }
+                }
+            }
+        }
+    }
+
+    public static Location locate(Block block) {
+        return INDEX.get(block);
+    }
+
+    public static Location locate(ItemStack stack) {
+        Location base = INDEX.get(Block.byItem(stack.getItem()));
+        if (base == null) return null;
+        VariantType type = FAMILIES.get(base.family()).get(base.type());
+        if (!type.hasState()) return base;
+        String value = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY)
+                .properties().get(type.state());
+        int material = value == null ? 0 : Math.max(0, type.materialNames().indexOf(value));
+        return new Location(base.family(), base.type(), base.color(), material);
+    }
+
+    public static List<VariantType> family(int index) {
+        return FAMILIES.get(index);
+    }
+
+    public static boolean hasColorChoice(int familyIndex) {
+        if (FAMILIES.get(familyIndex).size() > 1) return true;
+        for (VariantType type : FAMILIES.get(familyIndex)) {
+            int count = 0;
+            for (Block b : type.colorVariants()) {
+                if (b != null) count++;
+            }
+            if (count > 1 || type.hasWrappings()) return true;
+        }
+        return false;
+    }
+
+    public static boolean isKnownVariant(Block block) {
+        return INDEX.containsKey(block);
+    }
+}

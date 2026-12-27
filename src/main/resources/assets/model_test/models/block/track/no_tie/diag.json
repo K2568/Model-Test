@@ -1,0 +1,9 @@
+{
+  "parent": "model_test:block/track/base/diag_5",
+  "textures": {
+    "0": "create:block/standard_track",
+    "1": "railways:block/track/tieless/standard_track_mip_tieless",
+    "2": "railways:block/track/tieless/standard_track_crossing_tieless",
+    "particle": "minecraft:block/glass"
+  }
+}

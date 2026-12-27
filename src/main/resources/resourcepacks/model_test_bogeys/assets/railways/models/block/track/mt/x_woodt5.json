@@ -1,0 +1,7 @@
+{
+	"parent": "create:block/track/obj_track",
+	"loader": "neoforge:obj",
+	"flip_v": true,
+	"model": "create:models/block/track/x_woodt5.obj"
+	
+}

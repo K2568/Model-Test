@@ -1,0 +1,23 @@
+{
+  "block.model_test.check_rail_long_ne_track": "ʞɔɐɹ⟘ ǝN buoꞀ ןıɐᴚ ʞɔǝɥƆ",
+  "block.model_test.check_rail_long_sw_track": "ʞɔɐɹ⟘ ʍS buoꞀ ןıɐᴚ ʞɔǝɥƆ",
+  "block.model_test.check_rail_short_nw_track": "ʞɔɐɹ⟘ ʍN ʇɹoɥS ןıɐᴚ ʞɔǝɥƆ",
+  "block.model_test.check_rail_short_se_track": "ʞɔɐɹ⟘ ǝS ʇɹoɥS ןıɐᴚ ʞɔǝɥƆ",
+  "block.model_test.check_rail_track": "ʞɔɐɹ⟘ ןıɐᴚ ʞɔǝɥƆ",
+  "block.model_test.flat_tie_track": "ʞɔɐɹ⟘ ǝı⟘ ʇɐןℲ",
+  "block.model_test.indent_tie_track": "ʞɔɐɹ⟘ ǝı⟘ ʇuǝpuI",
+  "block.model_test.invisible_track": "ʞɔɐɹ⟘ ǝןqısıʌuI",
+  "block.model_test.joint_track": "ʞɔɐɹ⟘ ʇuıoſ",
+  "block.model_test.no_tie_track": "ʞɔɐɹ⟘ ǝı⟘ oN",
+  "group.model_test.check_rail": "ןıɐᴚ ʞɔǝɥƆ",
+  "group.model_test.create": "ǝʇɐǝɹƆ",
+  "group.model_test.other": "ɹǝɥʇO",
+  "group.model_test.standard": "pɹɐpuɐʇS",
+  "gui.model_test.variant_picker": "ʇuɐıɹɐΛ ʞɔoןᗺ dɐʍS",
+  "gui.model_test.variant_picker.hint": "ʇɔǝןǝs oʇ %s ǝsɐǝןǝᴚ",
+  "gui.model_test.variant_picker.right_click": "ʞƆIꞀƆ ⟘H⅁Iᴚ",
+  "gui.model_test.variant_picker.trimmed": "%s ɥʇıʍ %s",
+  "itemGroup.model_test.model_test": "ʇsǝ⟘ ןǝpoW",
+  "key.categories.model_test": "ʇsǝ⟘ ןǝpoW",
+  "key.model_test.variant_picker": "ʇuɐıɹɐΛ ʞɔoןᗺ dɐʍS"
+}

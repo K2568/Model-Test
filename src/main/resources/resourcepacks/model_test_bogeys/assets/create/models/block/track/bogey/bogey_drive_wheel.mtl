@@ -1,0 +1,8 @@
+# Blender 4.5.3 LTS MTL File: 'Minecraft models.blend'
+# www.blender.org
+
+newmtl wheel_Large
+map_Kd #wheel
+
+newmtl wheel_Large_single_32x32
+map_Kd #wheel_Large_single_32x32

@@ -1,0 +1,11 @@
+{
+  "parent": "block/block",
+  "loader": "neoforge:obj",
+  "porting_lib:loader": "porting_lib:obj",
+  "model": "railways:models/block/bogey/wheels/long_shaft_wheels.obj",
+  "flip_v": true,
+  "textures": {
+    "0": "create:block/axis",
+    "2": "create:block/bogey/32x32_single"
+  }
+}
