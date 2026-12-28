@@ -41,5 +41,12 @@ ordering = "NONE"
 side = "BOTH"
 reason = "Model test has not been tested with this create version yet so bugs may be present. Downgrade create to 6.0.10 or take backups"
 
+[[dependencies.${mod_id}]]
+modId = "railx"
+type = "optional"
+versionRange = "[0.2.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 [[mixins]]
 config="${mod_id}.mixins.json"

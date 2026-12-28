@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "model_test:block/track/no_tie/x_ortho"
+    }
+  }
+}

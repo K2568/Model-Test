@@ -10,6 +10,7 @@ import com.K256.modeltest.Content.MTLang;
 import com.K256.modeltest.Content.Track.AndesiteMaterials;
 import com.K256.modeltest.Content.Variants.Data.VariantLoader;
 import com.K256.modeltest.Network.Packets.VariantSyncPacket;
+import com.K256.modeltest.Compat.RailXCompat;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -21,6 +22,7 @@ import net.createmod.catnip.lang.FontHelper;
 import net.minecraft.resources.ResourceLocation;
 
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -52,6 +54,10 @@ public class ModelTest {
         MTBlocks.register();
         MTPacks.register(modBus);
         MTLang.register(REGISTRATE);
+
+        if (ModList.get().isLoaded("railx")) {
+            RailXCompat.register(modBus);
+        }
 
         NeoForge.EVENT_BUS.addListener(this::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(this::onDatapackSync);

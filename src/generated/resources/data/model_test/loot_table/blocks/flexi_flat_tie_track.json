@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "model_test:flat_tie_track"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "model_test:blocks/flexi_flat_tie_track"
+}

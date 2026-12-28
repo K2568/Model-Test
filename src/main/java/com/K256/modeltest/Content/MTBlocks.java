@@ -17,12 +17,16 @@ import com.simibubi.create.AllTags.AllItemTags;
 
 import com.tterrag.registrate.util.entry.BlockEntry;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.SoundType;
 
 public class MTBlocks {
+
+    public static final List<BlockEntry<TrackBlock>> TRACKS = new ArrayList<>();
 
     public static final BlockEntry<TrackBlock> INDENT_TIE = // Pack andesite
         track("indent_tie_track", () -> AndesiteMaterials.INDENT_TIE);
@@ -55,7 +59,7 @@ public class MTBlocks {
         track("invisible_track", () -> AndesiteMaterials.INVISIBLE);
 
     private static BlockEntry<TrackBlock> track(String name, Supplier<TrackMaterial> material) {
-        return ModelTest.REGISTRATE
+        BlockEntry<TrackBlock> entry = ModelTest.REGISTRATE
                 .block(name, p -> new TrackBlock(p, material.get()))
                 .initialProperties(SharedProperties::stone)
                 .properties(p -> p
@@ -75,6 +79,8 @@ public class MTBlocks {
                 .build()
                 .register();
 
+        TRACKS.add(entry);
+        return entry;
     }
 
     public static void register() {

@@ -83,7 +83,7 @@ dependencies {
     // Create addons
     runtimeOnly("maven.modrinth:L3Jv0QZI:czVeSmZo") // Steam 'n' Rails
     runtimeOnly("maven.modrinth:j4ARnQwY:nC19ZMKK") // Blocks & Bogies
-    runtimeOnly files("libs/railx.jar") // RailX
+    implementation files("libs/railx.jar") // RailX
     runtimeOnly("maven.modrinth:ordsPcFz:9ZlVvei8") // Kotlin (RailX dep)
 
     // Sable
