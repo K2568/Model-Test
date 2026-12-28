@@ -43,8 +43,8 @@ public class RailXCompat {
                 .noOcclusion().forceSolidOn())
                 .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(), prov.models().getExistingFile(ModelTest.asResource("block/track/" + normal.get().getMaterial().resourceName() + "/x_ortho"))))
                 .loot((table, block) -> table.dropOther(block, normal.get()))
-                .tag(AllBlockTags.TRACKS.tag)
-                .tag(AllBlockTags.GIRDABLE_TRACKS.tag)
+                //.tag(AllBlockTags.TRACKS.tag)
+                //.tag(AllBlockTags.GIRDABLE_TRACKS.tag)
                 .tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED)
                 .tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("railx", "feature.flexi_track")))
                 .register();
