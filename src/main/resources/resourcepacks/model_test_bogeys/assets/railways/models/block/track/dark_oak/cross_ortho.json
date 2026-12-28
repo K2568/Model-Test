@@ -1,7 +1,0 @@
-{
-  "parent": "create:block/track/cross_wood",
-  "textures": {
-    "0": "railways:block/track/dark_oak/standard_track_dark_oak",
-    "particle": "minecraft:block/spruce_planks"
-  }
-}
